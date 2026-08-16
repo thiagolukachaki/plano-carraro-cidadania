@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Gestão de Tráfego — Carraro Cidadania e Vistos</title>
+<style>
+  :root {
+    --navy: #0C1F35;
+    --navy2: #1A3A5C;
+    --blue: #1E4D7B;
+    --blue-light: #2E6DA4;
+    --amber: #C9973A;
+    --amber-light: #E8B85A;
+    --white: #FFFFFF;
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --border: #D8E2EE;
+    --text: #0C1F35;
+    --muted: #5A6E85;
+    --green: #1A7A4A;
+    --red: #C0392B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 56px 48px 48px;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.018) 18px,
+      rgba(255,255,255,0.018) 19px
+    );
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--amber-light), var(--amber));
+  }
+  .cover-inner { position: relative; max-width: 820px; margin: 0 auto; }
+  .cover-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-label::after { content: ''; flex: 1; height: 1px; background: rgba(201,151,58,0.3); }
+  .cover h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 40px;
+    font-style: italic;
+    font-family: Georgia, serif;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .cover-meta-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .cover-meta-val { font-size: 14px; color: rgba(255,255,255,0.8); font-weight: 600; }
+
+  /* BODY */
+  .body { max-width: 860px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* SECTION */
+  .section { margin-top: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 30px; height: 30px;
+    background: var(--amber);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* DIAGNOSIS CARDS */
+  .diag-grid { display: flex; flex-direction: column; gap: 14px; }
+  .diag-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .diag-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .diag-icon.red { background: rgba(192,57,43,0.1); }
+  .diag-icon.amber { background: rgba(201,151,58,0.1); }
+  .diag-icon.blue { background: rgba(46,109,164,0.1); }
+  .diag-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .diag-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .diag-stat {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .diag-stat.red { background: rgba(192,57,43,0.1); color: #C0392B; }
+  .diag-stat.amber { background: rgba(201,151,58,0.1); color: #9A7020; }
+  .diag-stat.blue { background: rgba(46,109,164,0.1); color: var(--blue-light); }
+
+  /* OPPORTUNITY BOX */
+  .opp-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+  .opp-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+  .opp-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: Georgia, serif; }
+  .opp-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .opp-nums {
+    display: flex;
+    gap: 28px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .opp-num { display: flex; flex-direction: column; gap: 3px; }
+  .opp-num-val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--amber); }
+  .opp-num-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* PHASE CARDS */
+  .phases { display: flex; flex-direction: column; gap: 18px; }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .phase-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .phase-1 .phase-header { background: rgba(192,57,43,0.05); border-bottom: 1px solid rgba(192,57,43,0.12); }
+  .phase-2 .phase-header { background: rgba(201,151,58,0.05); border-bottom: 1px solid rgba(201,151,58,0.12); }
+  .phase-3 .phase-header { background: rgba(26,122,74,0.05); border-bottom: 1px solid rgba(26,122,74,0.12); }
+  .phase-badge {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .phase-1 .phase-badge { background: rgba(192,57,43,0.1); color: #C0392B; }
+  .phase-2 .phase-badge { background: rgba(201,151,58,0.1); color: #9A7020; }
+  .phase-3 .phase-badge { background: rgba(26,122,74,0.1); color: var(--green); }
+  .phase-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .phase-timing { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .phase-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .action-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: var(--bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .action-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .phase-1 .action-dot { background: #C0392B; }
+  .phase-2 .action-dot { background: #C9973A; }
+  .phase-3 .action-dot { background: var(--green); }
+  .action-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+  .action-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* PRIORITY TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; min-width: 500px; }
+  thead { background: var(--navy); }
+  th { padding: 13px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-align: left; }
+  td { padding: 13px 16px; font-size: 14px; border-top: 1px solid var(--border); vertical-align: middle; color: var(--text); background: var(--surface); }
+  tr:hover td { background: var(--bg); }
+  .badge-impact {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .impact-alto { background: rgba(192,57,43,0.1); color: #C0392B; }
+  .impact-medio { background: rgba(201,151,58,0.1); color: #9A7020; }
+
+  /* VIDEO REFS */
+  .video-section { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .video-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .video-group-header {
+    padding: 14px 18px;
+    background: var(--navy2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .video-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+  .video-group-count {
+    font-size: 12px;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-left: auto;
+  }
+  .video-list { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .video-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s;
+    font-size: 13px;
+  }
+  .video-link:hover { background: var(--bg); }
+  .video-num {
+    width: 22px;
+    height: 22px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .video-link-url { color: var(--blue-light); font-family: monospace; font-size: 12px; word-break: break-all; }
+  .video-tag {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .tag-ref { background: rgba(46,109,164,0.12); color: var(--blue-light); }
+  .tag-own { background: rgba(26,122,74,0.12); color: var(--green); }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-label">Proposta Estratégica</div>
+    <h1>Plano de Gestão de Tráfego</h1>
+    <div class="cover-sub">Carraro Cidadania e Vistos</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Preparado por</span>
+        <span class="cover-meta-val">Thiago</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Data</span>
+        <span class="cover-meta-val">Agosto 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Conta</span>
+        <span class="cover-meta-val">Carraro CA · Meta Ads</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Base de dados</span>
+        <span class="cover-meta-val">Junho e Julho 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- DIAGNÓSTICO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Diagnóstico: o que encontrei nos dados</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <div class="diag-icon red">📉</div>
+        <div>
+          <div class="diag-title">O Facebook era o melhor canal. Em um mês, virou o pior.</div>
+          <div class="diag-desc">Em junho, 55% dos leads que chegavam pelo Facebook tinham perfil para seguir em frente. Em julho, esse número caiu para 5,9%. Criativo igual, objetivo igual, frequência de 1,49 (longe de saturar). O que mudou foi a Cidadania Portuguesa: 89 conversas frias na mesma conta, no mesmo mês. O pixel aprendeu que esse é o perfil de lead da Carraro e saiu buscando mais do mesmo. Ninguém identificou o problema.</div>
+          <span class="diag-stat red">55% → 5,9% de qualificação em um mês</span>
+        </div>
+      </div>
+
+      <div class="diag-card">
+        <div class="diag-icon amber">♻️</div>
+        <div>
+          <div class="diag-title">Cerca de 2.000 pessoas assistiram os vídeos e nunca foram impactadas de novo</div>
+          <div class="diag-desc">A conta pagou R$0,07 por cada pessoa que parou e assistiu mais da metade dos vídeos em junho e julho. São ~2.000 pessoas que sinalizaram interesse real. Não existe nenhuma campanha de remarketing rodando pra elas. Essa audiência vai esfriando enquanto o tráfego frio continua sendo comprado.</div>
+          <span class="diag-stat amber">~2.000 views pagos sem nenhum follow-up</span>
+        </div>
+      </div>
+
+      <div class="diag-card">
+        <div class="diag-icon blue">🎯</div>
+        <div>
+          <div class="diag-title">Os anúncios não falam pra quem o serviço é: qualquer um clica</div>
+          <div class="diag-desc">No anúncio de Cidadania Portuguesa, quem tem avó portuguesa e quem não tem chegam igual no WhatsApp. O criativo não filtra. No Visto Americano o problema é diferente: o lead chega sem ideia do que vai custar, e quando descobre, vai embora. Três das quatro rejeições de orçamento em junho foram desse serviço. Não é problema de preço, é problema de expectativa criada pelo anúncio.</div>
+          <span class="diag-stat blue">83,9% dos leads de julho eram frios</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="opp-box">
+      <div class="opp-label">Oportunidade identificada</div>
+      <div class="opp-title">Cidadania Portuguesa concentra 88% do faturamento de julho, mas 90% dos leads chegam frios</div>
+      <div class="opp-desc">Os dois maiores fechamentos do mês vieram desse serviço: R$11.292 e R$7.386. A campanha funciona, mas traz volume sem qualidade. Não precisa aumentar verba. Se a qualificação passar de 10% para 20% (ainda abaixo do histórico da conta, que chegou a 36%), o comercial recebe o dobro de leads válidos sem gastar um real a mais.</div>
+      <div class="opp-nums">
+        <div class="opp-num">
+          <span class="opp-num-val">R$18.678</span>
+          <span class="opp-num-label">Receita de Portugal em julho</span>
+        </div>
+        <div class="opp-num">
+          <span class="opp-num-val">89,9%</span>
+          <span class="opp-num-label">Leads frios do serviço</span>
+        </div>
+        <div class="opp-num">
+          <span class="opp-num-val">2x</span>
+          <span class="opp-num-label">Orçamentos com qualif. de 20%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANO DE AÇÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Plano de Ação por Fase</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="phases">
+
+      <div class="phase-card phase-1">
+        <div class="phase-header">
+          <span class="phase-badge">Fase 1</span>
+          <span class="phase-title">Parar o sangramento</span>
+        </div>
+        <div class="phase-body">
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Recriar o conjunto de anúncios do Facebook do zero</div>
+              <div class="action-desc">Não otimizar o que existe: criar um conjunto novo sem herdar o histórico contaminado. Mesmo criativo de junho, mesmo público. A ideia é isolar a causa: se a qualidade voltar com o conjunto novo, confirma que o problema era o aprendizado. Se não voltar, revisamos o público.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Remarketing pras pessoas que já assistiram os vídeos <span style="display:inline-block;font-size:11px;font-weight:700;background:rgba(192,57,43,0.1);color:#C0392B;padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:middle;">ponto crítico</span></div>
+              <div class="action-desc">Criar uma audiência de quem assistiu 50% ou mais dos vídeos publicados em junho e julho. São ~2.000 pessoas que já pararam pra prestar atenção, muito mais fácil de converter do que alguém que nunca ouviu falar da Carraro. Um anúncio simples, direto pro WhatsApp, já resolve.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card phase-2">
+        <div class="phase-header">
+          <span class="phase-badge">Fase 2</span>
+          <span class="phase-title">Qualificação nos criativos</span>
+        </div>
+        <div class="phase-body">
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Cidadania Portuguesa: colocar um filtro já no anúncio</div>
+              <div class="action-desc">O hook do vídeo e o texto precisam deixar claro pra quem é: "Se você tem avós ou bisavós portugueses..." Quem não se encaixa não clica, e o volume de leads frios cai naturalmente. O orçamento fica igual. Só o perfil de quem chega muda.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Visto Americano: criar um criativo novo</div>
+              <div class="action-desc">O custo por conversa subiu 62% de junho pra julho sem nenhuma mudança de público. É fadiga. Além disso, o anúncio atual não dá nenhuma referência de valor antes do lead entrar em contato. Daí vêm as rejeições de orçamento. Um criativo novo que posicione bem o serviço resolve os dois problemas.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Cidadania Italiana Londrina: começar do zero, não reativar</div>
+              <div class="action-desc">A campanha foi pausada certo, mas o problema não foi resolvido. Estava custando R$31,27 por conversa, 40% mais caro que Curitiba, com o mesmo serviço. Reativar a mesma vai repetir o resultado. O caminho é criar uma nova, com criativo específico pra Londrina, orçamento menor na largada e acompanhamento semanal.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card phase-3">
+        <div class="phase-header">
+          <span class="phase-badge">Fase 3</span>
+          <span class="phase-title">Escala no que funciona</span>
+        </div>
+        <div class="phase-body">
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Escalar Cidadania Italiana Curitiba</div>
+              <div class="action-desc">R$18,99 por conversa é o melhor número da conta. Com o pixel mais limpo e as outras campanhas ajustadas, essa tem base pra crescer. Subida gradual: 20% de orçamento por semana, monitorando o custo. Se começar a subir, segura. Se mantiver, continua.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-dot"></div>
+            <div>
+              <div class="action-name">Lookalike dos clientes que fecharam</div>
+              <div class="action-desc">Julho fechou 4 clientes. São poucos, mas são o perfil real de quem compra da Carraro. Uma lista de lookalike a partir desses contatos dá ao algoritmo um ponto de referência muito mais preciso do que interesses genéricos, e tende a trazer qualificação bem acima do tráfego frio.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRIORIDADES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Resumo de Prioridades</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ação</th>
+            <th>Impacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">1</td>
+            <td>Recriar conjunto de anúncios Facebook com público de junho</td>
+            <td><span class="badge-impact impact-alto">Alto</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">2</td>
+            <td>Ativar remarketing dos Thruplay (~2.000 views acumulados)</td>
+            <td><span class="badge-impact impact-alto">Alto</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">3</td>
+            <td>Novo criativo Cidadania Portuguesa com filtro de ancestralidade</td>
+            <td><span class="badge-impact impact-alto">Alto</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">4</td>
+            <td>Novo criativo Visto Americano com âncora de valor</td>
+            <td><span class="badge-impact impact-medio">Médio</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">5</td>
+            <td>Relançar Cidadania Italiana Londrina como campanha nova</td>
+            <td><span class="badge-impact impact-medio">Médio</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">6</td>
+            <td>Escalar Cidadania Italiana Curitiba (melhor CPR da conta)</td>
+            <td><span class="badge-impact impact-alto">Alto</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--amber)">7</td>
+            <td>Lookalike dos 4 clientes convertidos em julho</td>
+            <td><span class="badge-impact impact-medio">Médio</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REFERÊNCIAS CRIATIVAS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Referências de Criativos</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="video-section">
+      <div class="video-group">
+        <div class="video-group-header">
+          <span class="video-group-label">Sugestões para replicar: referências externas</span>
+          <span class="video-group-count">11 vídeos</span>
+        </div>
+        <div class="video-list">
+          <a class="video-link" href="https://drive.google.com/open?id=1M0UjfufrRLwQq71yIHFWeKApkdL7PqhM" target="_blank"><span class="video-num">01</span><span class="video-link-url">drive.google.com/open?id=1M0UjfufrRLwQq71yIHFWeKApkdL7PqhM</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1UTbE4e0LnVfcsOtyjhbu7mvdeucC5Lok" target="_blank"><span class="video-num">02</span><span class="video-link-url">drive.google.com/open?id=1UTbE4e0LnVfcsOtyjhbu7mvdeucC5Lok</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1vMftLqqUwSGNyO_-z7tBSmXOG7Gd5nY8" target="_blank"><span class="video-num">03</span><span class="video-link-url">drive.google.com/open?id=1vMftLqqUwSGNyO_-z7tBSmXOG7Gd5nY8</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1CYLlgJNWISwxuQVUI1VdK4FooZc_rwVo" target="_blank"><span class="video-num">04</span><span class="video-link-url">drive.google.com/open?id=1CYLlgJNWISwxuQVUI1VdK4FooZc_rwVo</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1onpkJsGJuY1KtlW8wOvAYq5WyxsVdivB" target="_blank"><span class="video-num">05</span><span class="video-link-url">drive.google.com/open?id=1onpkJsGJuY1KtlW8wOvAYq5WyxsVdivB</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1-yzhhRO7Nj0BiaymlaCOPM-v140c2nXo" target="_blank"><span class="video-num">06</span><span class="video-link-url">drive.google.com/open?id=1-yzhhRO7Nj0BiaymlaCOPM-v140c2nXo</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1n-i0i8yhknv_iuI3b8iyZlyu0-INrjhI" target="_blank"><span class="video-num">07</span><span class="video-link-url">drive.google.com/open?id=1n-i0i8yhknv_iuI3b8iyZlyu0-INrjhI</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1wzvOZNqwoQzR4hNxBmhB7tNigcJQkjwD" target="_blank"><span class="video-num">08</span><span class="video-link-url">drive.google.com/open?id=1wzvOZNqwoQzR4hNxBmhB7tNigcJQkjwD</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1sQr8er9e_Luer0Isb4aQowexdkV50_rg" target="_blank"><span class="video-num">09</span><span class="video-link-url">drive.google.com/open?id=1sQr8er9e_Luer0Isb4aQowexdkV50_rg</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1TOkYeqD7K80zAOYv0CVejT_33_JxKgEz" target="_blank"><span class="video-num">10</span><span class="video-link-url">drive.google.com/open?id=1TOkYeqD7K80zAOYv0CVejT_33_JxKgEz</span><span class="video-tag tag-ref">Referência</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1LeqsCyk8lk6_QZJR-ANN8Wf3D-vyC3zo" target="_blank"><span class="video-num">11</span><span class="video-link-url">drive.google.com/open?id=1LeqsCyk8lk6_QZJR-ANN8Wf3D-vyC3zo</span><span class="video-tag tag-ref">Referência</span></a>
+        </div>
+      </div>
+
+      <div class="video-group">
+        <div class="video-group-header">
+          <span class="video-group-label">Vídeos do próprio Instagram para replicar</span>
+          <span class="video-group-count">4 vídeos</span>
+        </div>
+        <div class="video-list">
+          <a class="video-link" href="https://drive.google.com/open?id=1vlfFFBB58df2sNvAE2ayhmQAZ_TtmoMQ" target="_blank"><span class="video-num">01</span><span class="video-link-url">drive.google.com/open?id=1vlfFFBB58df2sNvAE2ayhmQAZ_TtmoMQ</span><span class="video-tag tag-own">Próprio</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1rJyY9TiDxtmE8bn0nzutxLaC1PsvFrdq" target="_blank"><span class="video-num">02</span><span class="video-link-url">drive.google.com/open?id=1rJyY9TiDxtmE8bn0nzutxLaC1PsvFrdq</span><span class="video-tag tag-own">Próprio</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1tO79pmieUTxj91xq2ixVy2-8YL2gz8kS" target="_blank"><span class="video-num">03</span><span class="video-link-url">drive.google.com/open?id=1tO79pmieUTxj91xq2ixVy2-8YL2gz8kS</span><span class="video-tag tag-own">Próprio</span></a>
+          <a class="video-link" href="https://drive.google.com/open?id=1hHlVruXM67V7Mxv-f3Iayj3jdf6Tt-gx" target="_blank"><span class="video-num">04</span><span class="video-link-url">drive.google.com/open?id=1hHlVruXM67V7Mxv-f3Iayj3jdf6Tt-gx</span><span class="video-tag tag-own">Próprio</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Plano preparado por Thiago · Carraro Cidadania e Vistos · Agosto 2026
+  </div>
+
+</div>
+</body>
+</html>
